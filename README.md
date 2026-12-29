@@ -4,6 +4,39 @@ A Linux desktop studio for text to speech and voice cloning. Everything runs on 
 processor, with [NeuTTS Mini 1](https://github.com/neuphonic/neutts). The network is used only to
 download the model once.
 
+![The Studio, playing a script with the spoken word highlighted](docs/screenshots/studio.png)
+
+- **Speech as it is made:** playback starts while the rest is still being generated.
+- **Your own voices:** clone a voice from 5 to 8 seconds of speech, recorded or imported.
+- **20 built-in voices** in nine languages. Japanese needs an extra download, in Settings.
+- **Word highlighting, waveform, seeking, WAV export and history.**
+- **No GPU needed.**
+
+| Voices | New voice |
+| --- | --- |
+| ![Voices](docs/screenshots/voices.png) | ![New voice](docs/screenshots/new-voice.png) |
+| **History** | **Light appearance** |
+| ![History](docs/screenshots/history.png) | ![Light appearance](docs/screenshots/studio-light.png) |
+
+## Install
+
+Download the `.deb` from [Releases](https://github.com/Ameenz7/Voice-me/releases), then:
+
+```sh
+sudo apt install ./voice-me_0.1.0-1_amd64.deb
+```
+
+It is made on Debian 13 and needs a similarly recent system (glibc 2.39 or newer) and a 64-bit Intel or
+AMD processor with AVX2.
+
+| Shortcut | |
+| --- | --- |
+| `Ctrl+Enter` | Generate |
+| `Space`, or `Ctrl+P` while writing | Play or pause |
+| `Esc` | Stop |
+| `Ctrl+N` | New script |
+| `Ctrl+1` to `Ctrl+4` | Studio, Voices, History, Settings |
+
 ## Build
 
 Needs Rust, CMake 3.20+, GCC 11+ or clang 16+, and the development packages
