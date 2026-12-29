@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Me: text to speech and voice cloning on your own computer</title>
+<meta name="description" content="A free Linux app that reads your writing aloud, in 20 built-in voices or a clone of your own. It runs on your computer, not in the cloud.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Voice Me">
+<meta property="og:description" content="Text to speech and voice cloning for Linux, on your own computer.">
+<meta property="og:image" content="https://ameenz7.github.io/Voice-me/screenshots/studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?4">
+</head>
+<body>
+<header>
+  <span class="name">Voice Me</span>
+  <a class="github" href="https://github.com/Ameenz7/Voice-me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-text="nora">Voice Me turns writing into speech, on your own computer.</h1>
+    <button class="player" data-play="nora" aria-label="Play the headline, spoken by Nora">
+      <span class="icon"></span>
+      <span class="bars" aria-hidden="true"></span>
+    </button>
+    <div class="get">
+      <a class="download" href="https://github.com/Ameenz7/Voice-me/releases/download/v0.1.0/voice-me_0.1.0-1_amd64.deb">Download for Linux</a>
+      <span>Free and open source. 22 MB, .deb</span>
+    </div>
+  </section>
+
+  <picture class="shot">
+    <source srcset="screenshots/studio.png" media="(prefers-color-scheme: dark)">
+    <img src="screenshots/studio-light.png" width="2236" height="1480" alt="The Studio: a script, the voice and language, and a waveform with the spoken word highlighted">
+  </picture>
+
+  <section>
+    <h2>Hear the voices</h2>
+    <p class="lead">There are 20 built in, in nine languages. These were all made with the app.</p>
+    <ul class="voices">
+      <li><button data-play="arthur"><span class="language">English</span><span class="line" lang="en-GB" data-text="arthur">The kettle is on, and there is no hurry at all.</span><span class="icon"></span></button></li>
+      <li><button data-play="camille"><span class="language">French</span><span class="line" lang="fr" data-text="camille">Le train part dans dix minutes, on a encore le temps.</span><span class="icon"></span></button></li>
+      <li><button data-play="jonas"><span class="language">German</span><span class="line" lang="de" data-text="jonas">Am Wochenende fahren wir endlich ans Meer.</span><span class="icon"></span></button></li>
+      <li><button data-play="valeria"><span class="language">Spanish</span><span class="line" lang="es" data-text="valeria">Esta noche cenamos en la terraza, con todos los amigos.</span><span class="icon"></span></button></li>
+      <li><button data-play="giulia"><span class="language">Italian</span><span class="line" lang="it" data-text="giulia">Il pane è appena uscito dal forno.</span><span class="icon"></span></button></li>
+      <li><button data-play="rafael"><span class="language">Portuguese</span><span class="line" lang="pt-BR" data-text="rafael">Amanhã cedo a gente caminha na praia.</span><span class="icon"></span></button></li>
+      <li><button data-play="minji"><span class="language">Korean</span><span class="line" lang="ko" data-text="minji">오늘은 하늘이 정말 맑네요.</span><span class="icon"></span></button></li>
+      <li><button data-play="wei"><span class="language">Chinese</span><span class="line" lang="zh-Hans" data-text="wei">雨停了，我们出去走走吧。</span><span class="icon"></span></button></li>
+    </ul>
+  </section>
+
+  <section class="clone">
+    <div>
+      <h2>Or use your own</h2>
+      <p>Read one sentence into your microphone, or import a recording. Five to eight seconds is enough for Voice Me to speak in your voice.</p>
+      <p>Your recording is never uploaded. It stays in a folder on your computer.</p>
+    </div>
+    <picture class="shot">
+      <source srcset="screenshots/new-voice.png" media="(prefers-color-scheme: dark)">
+      <img src="screenshots/new-voice-light.png" width="2236" height="1480" loading="lazy" alt="New voice: a sentence to read aloud, with buttons to record or import a file">
+    </picture>
+  </section>
+
+  <section class="install">
+    <h2>Install</h2>
+    <p>Download the package, then run this in the folder where you saved it:</p>
+    <div class="command">
+      <code>sudo apt install ./voice-me_0.1.0-1_amd64.deb</code>
+      <button id="copy" aria-label="Copy the command">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="copy"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></g>
+          <path class="check" pathLength="1" d="M4 12.5l5.5 5.5L20 6.5"/>
+        </svg>
+      </button>
+      <span id="copied" class="hidden" role="status"></span>
+    </div>
+    <p>You need Debian 13 or a similarly recent system, and a 64-bit Intel or AMD processor with AVX2. A graphics card isn't needed. The app downloads its speech model the first time you open it, then works offline.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Voice Me is open source under the <a href="https://github.com/Ameenz7/Voice-me/blob/main/LICENSE">MIT License</a>. It speaks with <a href="https://github.com/neuphonic/neutts">NeuTTS Mini 1</a>, which has its own license: commercial use is limited to organisations with under $1M in yearly revenue. Only clone a voice with the speaker's permission.</p>
+  <p>The samples on this page are synthetic. Their voices are based on recordings from <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> by Google and the <a href="https://doi.org/10.7488/ds/2645">VCTK Corpus</a> by the University of Edinburgh, both under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  <nav class="social" aria-label="The developer elsewhere">
+    <a href="https://github.com/Ameenz7" rel="me" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+    <a href="https://gitlab.com/ameenzayani26" rel="me" aria-label="GitLab" title="GitLab"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg></a>
+    <a href="https://www.linkedin.com/in/amine-zayani-ba83003a2" rel="me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  </nav>
+</footer>
+
+<script src="samples.js"></script>
+<script src="page.js?2"></script>
+</body>
+</html>

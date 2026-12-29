@@ -1,3 +1,4 @@
 /target
 /build
 *.wav
+!docs/audio/*.wav
