@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "Local voice cloning and text-to-speech studio for Linux"
 license = "MIT"
+repository = "https://github.com/Ameenz7/Voice-me"
 
 [dependencies]
 anyhow = "1"
@@ -35,7 +36,9 @@ strip = true
 
 [package.metadata.deb]
 name = "voice-me"
-maintainer = "Voice Me <ameenz@localhost>"
+maintainer = "Ameenz7 <171991198+Ameenz7@users.noreply.github.com>"
+copyright = "2026 Ameenz7"
+license-file = ["LICENSE", "0"]
 section = "sound"
 extended-description = """\
 Turns text into speech with built-in voices or voices cloned from a short recording.

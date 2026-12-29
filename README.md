@@ -70,6 +70,8 @@ the window. `cargo run --features driver` lets a script control it.
 
 ## Licences
 
+Voice Me's own code is under the [MIT License](LICENSE).
+
 The engine and model are under the NeuTTS Open License 1.1: commercial use is limited to organisations
 with under $1M in yearly revenue. The built-in voices are credited in `VOICES.md`. Only clone a voice
 with the speaker's permission.
