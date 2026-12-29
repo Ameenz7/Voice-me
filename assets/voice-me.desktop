@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Voice Me
+GenericName=Voice Studio
+Comment=Text to speech and voice cloning on this computer
+Exec=voice-me
+Icon=voice-me
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=speech;tts;voice;clone;narration;
+StartupWMClass=voice-me

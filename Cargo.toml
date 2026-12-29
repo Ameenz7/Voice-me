@@ -1,0 +1,55 @@
+[package]
+name = "voice-me"
+version = "0.1.0"
+edition = "2024"
+description = "Local voice cloning and text-to-speech studio for Linux"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+cpal = { version = "0.18", features = ["pulseaudio"] }
+dirs = "6"
+futures = "0.3"
+gpui-kit = { version = "1.2", features = ["x11"] }
+hound = "3.5"
+rtrb = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+symphonia = { version = "0.5", features = ["mp3", "aac", "isomp4", "flac", "ogg", "vorbis", "wav", "pcm"] }
+ureq = "3"
+
+[features]
+# Drives the window from a script, for checking the interface. Never part of a release.
+driver = ["gpui-kit/driver"]
+
+[build-dependencies]
+cmake = "0.1"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[package.metadata.deb]
+name = "voice-me"
+maintainer = "Voice Me <ameenz@localhost>"
+section = "sound"
+extended-description = """\
+Turns text into speech with built-in voices or voices cloned from a short recording.
+Everything runs on this computer, on the processor. The voice model, NeuTTS Mini 1,
+is downloaded once from Hugging Face with the user's own account."""
+depends = "libc6 (>= 2.39), libstdc++6, libgcc-s1, libasound2t64 | libasound2, libxcb1, libxkbcommon0, libxkbcommon-x11-0, libfontconfig1, libfreetype6, libvulkan1, libwayland-client0"
+recommends = "mesa-vulkan-drivers, pipewire-pulse | pulseaudio, xdg-desktop-portal"
+separate-debug-symbols = false
+assets = [
+    ["target/release/voice-me", "usr/bin/", "755"],
+    ["target/package/libneutts.so", "usr/lib/voice-me/", "644"],
+    ["target/package/neutts-data/**/*", "usr/share/voice-me/neutts-data/", "644"],
+    ["target/package/voices/*", "usr/share/voice-me/voices/", "644"],
+    ["assets/voice-me.desktop", "usr/share/applications/", "644"],
+    ["assets/voice-me.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["target/package/licenses/*", "usr/share/doc/voice-me/licenses/", "644"],
+]
