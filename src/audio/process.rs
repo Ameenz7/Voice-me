@@ -98,6 +98,14 @@ fn speech_frames(levels: &[f32]) -> Option<(Range<usize>, f32)> {
     Some((first.start..end, speech - noise))
 }
 
+/// Clipping cuts the waves off at one level, so many samples share the peak; in clean speech only a few
+/// come near it. The level itself says nothing: a microphone that is amplified in software goes above 1
+/// undamaged, and one that clipped can have been turned down afterwards.
+fn is_clipped(samples: &[f32], peak: f32) -> bool {
+    let at_peak = samples.iter().filter(|s| s.abs() > peak * 0.99).count();
+    at_peak as f32 > samples.len() as f32 * 0.001
+}
+
 pub fn clean(samples: &[f32], sample_rate: u32) -> Result<Cleaned> {
     if (samples.len() as f64) < sample_rate as f64 * 0.5 {
         bail!("The recording is too short.");
@@ -112,7 +120,7 @@ pub fn clean(samples: &[f32], sample_rate: u32) -> Result<Cleaned> {
     let end = (frames.end * frame + margin(0.2)).min(samples.len());
     let mut out = samples[start..end].to_vec();
     let peak = out.iter().fold(0.0f32, |m, s| m.max(s.abs()));
-    let clipped = out.iter().filter(|s| s.abs() > 0.995).count() > 8;
+    let clipped = is_clipped(&out, peak);
     let gain = (TARGET_PEAK / peak.max(1e-6)).min(MAX_GAIN);
     let fade = margin(0.01);
     let len = out.len();
@@ -133,14 +141,32 @@ mod tests {
         (0..(seconds * RATE as f64) as usize).map(|i| (i as f32 * 0.2).sin() * level).collect()
     }
 
+    /// Like speech, it gets louder and softer.
+    fn voice(seconds: f64, level: f32) -> Vec<f32> {
+        let swell = |i: usize| 0.2 + 0.8 * (i as f32 / RATE as f32 % 1.0);
+        tone(seconds, level).iter().enumerate().map(|(i, s)| s * swell(i)).collect()
+    }
+
     #[test]
     fn cuts_a_thump_and_silence() {
-        let parts = [tone(0.1, 0.9), tone(2.0, 0.001), tone(4.0, 0.2), tone(1.5, 0.001)];
+        let parts = [tone(0.1, 0.9), tone(2.0, 0.001), voice(4.0, 0.2), tone(1.5, 0.001)];
         let cleaned = clean(&parts.concat(), RATE).unwrap();
         assert!((4.0..4.5).contains(&cleaned.seconds()), "{}", cleaned.seconds());
         let peak = cleaned.samples.iter().fold(0.0f32, |m, s| m.max(s.abs()));
         assert!((peak - TARGET_PEAK).abs() < 0.02);
         assert!(cleaned.advice().is_none());
+    }
+
+    #[test]
+    fn tells_clipping_from_a_high_level() {
+        let clip =
+            |level: f32| voice(5.0, 1.0).iter().map(|s| s.clamp(-0.6, 0.6) * level).collect();
+        let clipped = |samples: Vec<f32>| clean(&samples, RATE).unwrap().clipped;
+        assert!(!clipped(voice(5.0, 0.5)));
+        assert!(!clipped(voice(5.0, 2.6)));
+        assert!(clipped(clip(1.0)));
+        assert!(clipped(clip(0.3)));
+        assert!(clipped(clip(2.6)));
     }
 
     #[test]

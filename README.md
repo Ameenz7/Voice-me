@@ -25,7 +25,7 @@ download the model once.
 Download the `.deb` from [Releases](https://github.com/Ameenz7/Voice-me/releases), then:
 
 ```sh
-sudo apt install ./voice-me_0.1.0-1_amd64.deb
+sudo apt install ./voice-me_0.1.1-1_amd64.deb
 ```
 
 It is made on Debian 13 and needs a similarly recent system (glibc 2.39 or newer) and a 64-bit Intel or

@@ -46,7 +46,7 @@ use crate::{
     NewScript, ShowHistory, ShowSettings, ShowStudio, ShowVoices, SpaceKey, StopAll, TogglePlayback,
 };
 use new_voice::NewVoice;
-use widgets::Choice;
+use widgets::{Choice, window_controls};
 
 type Choices = SelectState<Vec<Choice>>;
 
@@ -755,6 +755,7 @@ impl Render for Studio {
             Page::History => self.render_history(window, cx).into_any_element(),
             Page::Settings => self.render_settings(window, cx).into_any_element(),
         };
+        let layout = cx.button_layout().unwrap_or_else(WindowButtonLayout::linux_default);
         v_flex()
             .size_full()
             .key_context("VoiceMe")
@@ -772,9 +773,12 @@ impl Render for Studio {
                 cx.listener(|this, _: &ShowSettings, w, cx| this.show(Page::Settings, w, cx)),
             )
             .child(
-                TitleBar::new().child(
-                    div().text_sm().text_color(cx.theme().muted_foreground).child("Voice Me"),
-                ),
+                TitleBar::new()
+                    .window_controls(false)
+                    .child(h_flex().gap_3().children(window_controls(layout.left, window)).child(
+                        div().text_sm().text_color(cx.theme().muted_foreground).child("Voice Me"),
+                    ))
+                    .children(window_controls(layout.right, window)),
             )
             .child(
                 h_flex()

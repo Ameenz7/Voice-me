@@ -494,13 +494,16 @@ impl Studio {
                             .gap_3()
                             .justify_between()
                             .child(match advice {
-                                Some(advice) => div().flex_1().text_color(warning).child(advice),
-                                None => div().flex_1().text_color(muted).child(
+                                Some(advice) => {
+                                    div().flex_1().min_w_0().text_color(warning).child(advice)
+                                }
+                                None => div().flex_1().min_w_0().text_color(muted).child(
                                     "Sounds good. Silence was trimmed and the level evened out.",
                                 ),
                             })
                             .child(
                                 Button::new("discard")
+                                    .flex_shrink_0()
                                     .ghost()
                                     .small()
                                     .icon(IconName::RotateCcw)

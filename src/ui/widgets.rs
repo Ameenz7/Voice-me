@@ -2,7 +2,10 @@
 use std::ops::Range;
 
 use gpui_kit::{
-    component::{ActiveTheme as _, h_flex, searchable_list::SearchableListItem, v_flex},
+    component::{
+        ActiveTheme as _, Icon, IconName, Sizable as _, h_flex,
+        searchable_list::SearchableListItem, v_flex,
+    },
     *,
 };
 
@@ -29,6 +32,56 @@ impl SearchableListItem for Choice {
     fn value(&self) -> &SharedString {
         &self.value
     }
+}
+
+/// The window buttons of one side of the title bar. The title bar's own ones light up their whole
+/// background under the pointer; here only the icon changes.
+pub fn window_controls(
+    buttons: [Option<WindowButton>; MAX_BUTTONS_PER_SIDE],
+    window: &Window,
+) -> Option<impl IntoElement + use<>> {
+    // Otherwise the window manager draws a title bar with buttons of its own.
+    if !matches!(window.window_decorations(), Decorations::Client { .. }) {
+        return None;
+    }
+    let supported = window.window_controls();
+    let maximized = window.is_maximized();
+    let buttons = buttons.into_iter().flatten().filter_map(move |button| {
+        let (label, icon) = match button {
+            WindowButton::Minimize if !supported.minimize => return None,
+            WindowButton::Maximize if !supported.maximize => return None,
+            WindowButton::Minimize => ("Minimize", IconName::WindowMinimize),
+            WindowButton::Maximize if maximized => ("Restore", IconName::WindowRestore),
+            WindowButton::Maximize => ("Maximize", IconName::WindowMaximize),
+            WindowButton::Close => ("Close", IconName::WindowClose),
+        };
+        let hover = rgb(if button == WindowButton::Close { 0x9b1111 } else { 0x6b6f73 });
+        Some(
+            h_flex()
+                .id(label)
+                .test_support()
+                .role(Role::Button)
+                .aria_label(label)
+                .size(px(34.)) // As high as the title bar.
+                .justify_center()
+                .hover(move |style| style.text_color(hover))
+                // A press here is a click, not the start of moving the window.
+                .on_mouse_down(MouseButton::Left, |_, window, cx| {
+                    window.prevent_default();
+                    cx.stop_propagation();
+                })
+                .on_click(move |_, window, cx| {
+                    cx.stop_propagation();
+                    match button {
+                        WindowButton::Minimize => window.minimize_window(),
+                        WindowButton::Maximize => window.zoom_window(),
+                        WindowButton::Close => window.remove_window(),
+                    }
+                })
+                .child(Icon::new(icon).small()),
+        )
+    });
+    Some(h_flex().flex_shrink_0().children(buttons))
 }
 
 pub fn page_header(title: &'static str, action: Option<AnyElement>) -> impl IntoElement {
